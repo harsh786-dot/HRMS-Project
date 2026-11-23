@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Button from "../../component/button/Button";
 import "./Filter.css";
+import { STRINGS } from "../../constants/strings";
 
 const departmentList = [
     "Design",
@@ -58,9 +59,9 @@ const Filter = ({
                 onClick={(e) => e.stopPropagation()}
             >
                 <div className="filter-container">
-                    <h1>Filter</h1>
+                    <h1>{STRINGS.FILTER}</h1>
                     <div className="filter-title">
-                        <h2>Department</h2>
+                        <h2>{STRINGS.DEPARTMENT}</h2>
                         <div className="department-container">
                             {departmentList.map((department) => (
                                 <label
@@ -84,7 +85,7 @@ const Filter = ({
                         </div>
                     </div>
                     <div className="selec-type">
-                        <h2>Select Type</h2>
+                        <h2>{STRINGS.SELECT_TYPE}</h2>
                     </div>
                     <div className="checkbox-filter">
                         <label className="checkbox-input">
@@ -97,7 +98,7 @@ const Filter = ({
                                     setTempType(e.target.value)
                                 }
                             />
-                            <span>Office</span>
+                            <span>{STRINGS.OFFICE}</span>
                         </label>
                         <label className="checkbox-input">
                             <input
@@ -109,7 +110,7 @@ const Filter = ({
                                     setTempType(e.target.value)
                                 }
                             />
-                            <span>Work From Home</span>
+                            <span>{STRINGS.WFH}</span>
                         </label>
                     </div>
                     <div className="filter-btn">

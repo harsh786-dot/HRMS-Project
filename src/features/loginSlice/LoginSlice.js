@@ -1,13 +1,12 @@
 
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "axios";
-
+import api from "../../services/api"
 export const fetchLogin = createAsyncThunk(
   "login/fetchLogin",
   async (loginData, { rejectWithValue }) => {
     try {
-      const response = await axios.post(
-        "/api/accounts/login/",
+      const response = await api.post(
+        "accounts/login/",
         loginData
       );
 

@@ -1,4 +1,6 @@
-import "./Button.css"
+
+import "./Button.css";
+
 const Button = ({
   text,
   icon,
@@ -12,26 +14,33 @@ const Button = ({
   onClick,
 }) => {
   return (
-    <button className='custom-button'
+    <button
+      className="custom-button"
       onClick={onClick}
       style={{
-        width: width,
-        height: height,
-        backgroundColor: backgroundColor,
-        color: color,
-        border: border,
-        borderRadius: borderRadius,
-      }}>
+        width,
+        height,
+        backgroundColor,
+        color,
+        border,
+        borderRadius,
+      }}
+    >
       {icon && iconPosition === "left" && (
-        <span className='button-icon'>{icon}</span>
-      )}
-      {text && <span>{text}</span>}
-      {icon && iconPosition === "right" && (
-        <span className="button-icon">{icon}</span>
+        <span className="button-icon">
+          <img src={icon} alt="" />
+        </span>
       )}
 
+      {text && <span>{text}</span>}
+
+      {icon && iconPosition === "right" && (
+        <span className="button-icon">
+          <img src={icon} alt="" />
+        </span>
+      )}
     </button>
-  )
-}
+  );
+};
 
 export default Button;

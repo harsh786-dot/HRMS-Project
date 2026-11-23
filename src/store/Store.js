@@ -14,7 +14,14 @@ import summaryReducer from "../features/summarySlice/SummarySlice";
 import attendanceOverviewReducer from "../features/attendanceOverviewSlice/AttendanceOverviewSlice";
 import candidateReducer from "../features/candidateSlice/CandidateSlice";
 import registerReducer from "../features/registerSlice/RegisterSlice";
-import departmentReducer from "../features/departmentSlice/DepartmentSlice"
+import departmentReducer from "../features/departmentSlice/DepartmentSlice";
+import leaveHistoryReducer from "../features/leaveSlice/LeaveSlice";
+// import applyLeaveReducer from "../features/applyLeaveSlice/ApplyLeaveSlice";
+import leaveTypeReducer from "../features/applyLeaveSlice/ApplyLeaveSlice";
+import calendarListReducer from "../features/calendarListSlice/CalendarListSlice";
+import jobsReducer from "../features/jobsSlice/JobsSlice";
+import workStatusReducer from "../features/attendanceSlice/WorkStatusSlice";
+import clockReducer from "../features/headerSlice/headerSlice"
 
 export const store = configureStore({
   reducer: {
@@ -34,5 +41,11 @@ export const store = configureStore({
     candidate: candidateReducer,
     register: registerReducer,
     department: departmentReducer,
+    leaveHistory: leaveHistoryReducer,
+    leaveType: leaveTypeReducer,
+    calendarList: calendarListReducer,
+    jobs: jobsReducer,
+    workStatus: workStatusReducer,
+    clock: clockReducer,
   }, 
 });

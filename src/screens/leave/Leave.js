@@ -3,9 +3,9 @@ import "./Leave.css";
 import LeaveBalance from "./leaveBalance/LeaveBalance";
 import LeaveApplication from "./leaveApplication/LeaveApplication";
 import LeaveLedger from "./leaveLedger/LeaveLedger";
-import { useNavigate } from "react-router-dom";
+// import { useNavigate } from "react-router-dom";
 import ApplyLeave from "./applyLeave/ApplyLeave";
-
+import { STRINGS } from "../../constants/strings";
 
 const upperTabs = [
   {
@@ -27,7 +27,7 @@ const Leave = () => {
   const [activeStep, setActiveStep] = useState(1);
     const [showApplyLeave, setShowApplyLeave] = useState(false);
 
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
 
   const renderComponent = () => {
     switch (activeStep) {
@@ -53,19 +53,22 @@ const Leave = () => {
           <div className="profile-leave">📷</div>
 
           <div className="leave-profile-data">
-            <h3>Pradeep Veragi</h3>
-            <h4>Phone No. :</h4>
-            <h4>Email :</h4>
-            <h4>Employee Id :</h4>
+            <h3>{STRINGS.EMP_NAME}</h3>
+            <div className="leave-profile-info">
+            <h4>{STRINGS.PHONE} :</h4>
+            <h4>{STRINGS.EMAIL_ONLY} :</h4>
+            <h4>{STRINGS.EMP_ID} :</h4>
+            <h4>{STRINGS.DEPARTMENT} :</h4>
+            <h4>{STRINGS.DESIGNATION} :</h4>
+            <h4>{STRINGS.REPORTING_MANAGER} :</h4>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Apply Leave Button */}
       <div className="leave-btn">
         <button
-          // onClick={() => alert("Apply Leave clicked")}
-          onClick={() =>  navigate("/dashboard/applyleave")}
+          onClick={() => setShowApplyLeave(true)}
         >
           Apply Leave
         </button>

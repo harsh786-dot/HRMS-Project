@@ -1,14 +1,12 @@
-
 .dashboard-container {
   display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: 16px;
   width: 100%;
-  padding: 20px 20px 20px 0;
+  padding-top: 20px;
   box-sizing: border-box;
   align-items: start;
 }
-
 .dashboard-left {
   display: flex;
   flex-direction: column;
@@ -16,30 +14,22 @@
   width: 100%;
   min-width: 0;
 }
-
 .dashboard-data {
   width: 100%;
   min-width: 0;
   margin-bottom: 0;
 }
-
 .dashboard-chart {
   width: 100%;
   min-width: 0;
   margin-bottom: 0;
 }
-
-.dashboard-attendance {
- grid-column: 1 / -1;
+.left-calendar {
   width: 100%;
   min-width: 0;
-  border: 1px solid #A2A1A833;
-    border-radius: 10px;
-    padding: 16px;
 }
-
 .dashboard-calendar {
-  width: 80%;
+  width: 100%;
   min-width: 0;
   height: auto;
   box-sizing: border-box;
@@ -48,9 +38,123 @@
   padding: 16px;
   align-self: start;
 }
-
-.dash-attendance-overview{
+.dashboard-attendance {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid #A2A1A833;
+  border-radius: 10px;
+  padding: 16px;
+}
+.dash-attendance-overview {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   margin-bottom: 10px;
+}
+.calendar-list {
+  width: 100%;
+  background: var(--color-white);
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  padding: 15px 18px;
+  box-sizing: border-box;
+}
+.calendar-list {
+  width: 100%;
+  margin-bottom: 18px;
+}
+.calendar-list:last-child {
+  margin-bottom: 0;
+}
+.left-calendar {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.dashboard-calendar {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-white);
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.interview-day {
+  padding: 20px 0 0 20px;
+}
+.interview-day:last-child {
+  border-bottom: none;
+}
+.interview-day > h4 {
+  font-size: var(--font-lg);
+  font-weight: var(--weight-normal);
+  color: var(--color-heading-text);
+  margin: 0 0 15px;
+}
+.interview-item {
+  display: grid;
+  grid-template-columns: 65px 1fr;
+  align-items: center;
+  margin-bottom: 18px;
+  min-height: 48px;
+}
+.interview-item:last-child {
+  margin-bottom: 0;
+}
+.interview-item > h3 {
+  font-size: var(--font-sm);
+  font-weight: var(--weight-semibold);
+  color: #171717;
+  margin: 0;
+}
+.interview-details {
+  border-left: 4px solid var(--color-primary);
+  padding: 3px 0 3px 18px;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.interview-details p {
+  font-size: var(--font-xs);
+  color: #444;
+  margin: 0 0 7px;
+  font-weight: var(--weight-regular);
+}
+.interview-details h4 {
+  font-size: var(--font-sm);
+  font-weight: var(--weight-bold);
+  color: #171717;
+  margin: 0;
+}
+/* Responsive */
+@media (max-width: 480px) {
+  .interview-day {
+    padding: 12px;
+  }
+  .interview-item {
+    grid-template-columns: 60px 1fr;
+  }
+  .interview-details {
+    padding-left: 12px;
+  }
+}
+/* Responsive layout */
+@media (max-width: 1100px) {
+  .dashboard-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dashboard-attendance {
+    grid-column: auto;
+  }
+}
+@media (max-width: 600px) {
+  .dashboard-container {
+    padding: 12px;
+    gap: 12px;
+  }
 }

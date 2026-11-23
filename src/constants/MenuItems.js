@@ -1,5 +1,6 @@
+import sidedash from "../assets/icons/ic_sidebar_dashboard.png"
 const MENU_ITEMS = [
-        { name: "Dashboard", path: "/dashboard", icon: "" },
+        { name: "Dashboard", path: "/dashboard", icon: {sidedash} },
         { name: "All Employees", path: "/dashboard/employees", icon: "" },
         { name: "All Departments", path: "/dashboard/departments", icon: "" },
         { name: "Attendance", path: "/dashboard/attendance", icon: "" },

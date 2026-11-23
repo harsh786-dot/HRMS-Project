@@ -1,54 +1,19 @@
 import "./LeaveBalance.css";
-
-const leaveData = [
-  {
-    code: "RH",
-    name: "Restricted Holiday",
-    balance: 3,
-    granted: 3,
-    used: 0,
-    entitlement: "3/year*",
-    color: "#009688",
-  },
-  {
-    code: "CL",
-    name: "Casual Leave",
-    balance: 3,
-    granted: 6,
-    used: 3,
-    entitlement: "6/year*",
-    color: "#ff9800",
-  },
-  {
-    code: "SL",
-    name: "Sick Leave",
-    balance: 5,
-    granted: 6,
-    used: 1,
-    entitlement: "6/year*",
-    color: "#c026d3",
-  },
-  {
-    code: "PL",
-    name: "Privilege Leave",
-    balance: 4,
-    granted: 6,
-    used: 2,
-    entitlement: "6/year*",
-    color: "#303f9f",
-  },
-  {
-    code: "EL",
-    name: "Earned Leave",
-    balance: 5,
-    granted: 7,
-    used: 2,
-    entitlement: "12/year*",
-    color: "#4caf50",
-  },
-];
+import { useEffect } from "react";
+import { useDispatch,useSelector } from "react-redux";
+import { fetchLeaveType } from "../../../features/applyLeaveSlice/ApplyLeaveSlice";
 
 const LeaveBalance = () => {
+
+    const dispatch = useDispatch();
+    const { data, loading, error } = useSelector((state) => state.leaveType);
+
+     useEffect(() => {
+        dispatch(fetchLeaveType());
+      }, [dispatch])
+    
+      if (loading) return <p>Loading Employees...</p>
+      if (error) return <p>Error: {error}</p>
   return (
     <>
             <div className="leave-balance">
@@ -57,7 +22,7 @@ const LeaveBalance = () => {
             </div>
 
             <div className="leave-list">
-              {leaveData.map((leave) => (
+              {data.map((leave) => (
                 <div
                   className="leave-card"
                   key={leave.code}

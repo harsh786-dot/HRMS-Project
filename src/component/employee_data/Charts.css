@@ -17,3 +17,81 @@
   font-size: 16px;
   margin: 0 0 8px;
 }
+
+.chart-skeleton {
+  display: flex;
+  height: 550px;
+  width: 100%;
+  padding: 20px;
+  gap: 15px;
+  box-sizing: border-box;
+}
+
+.skeleton-y-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 35px;
+  font-size: 12px;
+  color: #999;
+}
+
+.skeleton-chart {
+  flex: 1;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 85px,
+    #eeeeee 86px,
+    transparent 87px
+  );
+}
+
+.skeleton-column {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+.skeleton-bar {
+  width: 14px;
+  border-radius: 6px;
+  animation: skeletonLoading 1s infinite alternate;
+}
+
+.skeleton-bar.purple {
+  height: 100px;
+  background: #e1dcfa;
+}
+
+.skeleton-bar.orange {
+  height: 55px;
+  background: #ffebd2;
+}
+
+.skeleton-bar.red {
+  height: 35px;
+  background: #fbdde0;
+}
+
+.skeleton-label {
+  width: 25px;
+  height: 10px;
+  background: #eeeeee;
+  border-radius: 5px;
+}
+
+@keyframes skeletonLoading {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}

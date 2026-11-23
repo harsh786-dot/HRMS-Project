@@ -38,6 +38,7 @@ export const STRINGS = {
     // BUTTON
     DARK: "Dark",
     LIGHT: "Light",
+    OK: "Ok",
     // EMPLOYEE PAGE
     EMP_NAME: "Employee Name",
     EMP_ID: "Employee ID",
@@ -103,14 +104,37 @@ export const STRINGS = {
     HOLIDAY_NAME: "Holiday Name",
     ADD_HOLIDAY: "Add New Holiday",
     SELECT_DATE: "Select Date",
-    //
     EMPLOYEE_ADD_SUCCESS: "Employee added successfully!",
     ATTENDANCE_OVERVIEW: "Attendance Overview",
-
+    PHONE: "PHONE NO.",
+    EMAIL_ONLY: "Email",
+    CONFIRM: "Confirm",
+    CONFRIM_SURE: "Are you sure you want to",
+    YES: "Yes",
+    ALREADY: "Already Clocked-In",
+    ALREADY_USED: "You have already used Clock-In Today",
+    NO_ATTENDANCE: 'There is no Attendance for today.',
+    UPCOMING: "Upcoming",
+    PAST_HOLIDAY: "Past Holiday",
+    // DOCUMENT
+    FILE_SELECTED: "File Selected",
+    DRAG: "Drag",
+    DROP_OR: "Drop or",
+    CHOOSE_FILE: "Choose File",
+    TO_UPLOAD: "to upload",
+    SUPPORTED_FORMAT: "Supported formats: JPEG, PDF",
+    FORGOT_PASS: "Forgot Password?",
+    // DEPARTMENT
+    LOAD_EMP: "Loading Employee...",
+    ERROR: "Error",
+    EMPLOYEE_NAME: "Employee Name",
+    LOAD_DEPT: "Loading Department...",
+    // JOBS
+    NO_JOB: "No job found",
+    ADD_NEW_JOB: "Add New Job",
+    
 
     
 
-
-    
 
 }

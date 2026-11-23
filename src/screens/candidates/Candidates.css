@@ -4,12 +4,10 @@
     border-radius: 20px;
     padding: 20px;
 }
-
 .candidates-head{
     display: flex;
     justify-content: space-between;
 }
-
 .candidates-row{
     display: grid;
     grid-template-columns:
@@ -22,12 +20,11 @@
         0.8fr;
     align-items: center;
     padding-top: 30px;
-    font-size: 21px;
-    font-weight: 300;
-    line-height: 28px;
-    color: #A2A1A8;
+    font-size: var(--font-md);
+    font-weight: var(--weight-normal);
+    line-height: var(--line-tight);
+    color: var(--color-para-text);
 }
-
 input[type="checkbox"] {
     appearance: none;
     width: 30px;
@@ -37,41 +34,35 @@ input[type="checkbox"] {
     cursor: pointer;
     box-sizing: border-box;
 }
-
 .candidates-name{
     display: flex;
     align-items: center;
     gap: 10px;
 }
-
 .candidates-name img{
     width: 50px;
     height: 50px;
     border-radius: 50%
 }
-
 .candidates-row:last-child {
     border-bottom: none;
 }
-
 .candidates-header {
     min-height: 45px;
-    color: black;
-    font-size: 21px;
-    font-weight: 300;
+    color: #000000;
+    font-size: var(--font-md);
+    font-weight: var(--weight-normal);
     align-items: center;
 }
-
 .status.selected{
-    color: #35B77A;
+    color: var(--color-status-green);
     background: #EAF8F2;
 }
-
 .status.in-process {
-    color: #EFBE12;
+    color: var(--color-status-yellow);
     background: #EFBE121A;
 }
 .status.rejected {
-    color: #F45B69;
+    color: var(--color-status-red);
     background: #F45B691A;
 }

@@ -1,6 +1,6 @@
 const PAGE_DETAILS = {
     "/dashboard": {
-      title: "Hello, Robert",
+      title: "Dashboard",
       subtitle: "Good Morning",
     },
 

@@ -1,20 +1,26 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 
-export const fetchDepartment = createAsyncThunk('employees/fetchDepartment',
+export const fetchDepartment = createAsyncThunk(
+    "department/fetchDepartment",
     async (_, { rejectWithValue }) => {
         try {
-            const response = await axios.get('/api/employees/departments/');
-            console.log(response.data);
-            console.log("API Response:", response.data);
-console.log("Is Array:", Array.isArray(response.data));
-            return response.data.results; 
+            const response = await axios.get("/api/employees/departments/");
+            console.log("Department API Response:", response.data);
+            const result =
+                response.data.departments ||
+                response.data.results ||
+                response.data.data ||
+                response.data;
+            return Array.isArray(result) ? result : [];
         } catch (error) {
-
-            return rejectWithValue(error.message);
-        } 
+            console.log("Department API Error:", error.response?.data || error.message);
+            return rejectWithValue(
+                error.response?.data?.message || error.message
+            );
+        }
     }
-); 
+);
 
 const DepartmentSlice = createSlice({
     name: 'department',

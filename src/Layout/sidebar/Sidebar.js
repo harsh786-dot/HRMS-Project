@@ -4,6 +4,8 @@ import Logo from "../../assets/image/img_logo.png";
 import { STRINGS } from "../../constants/strings";
 import { NavLink } from "react-router-dom";
 import MENU_ITEMS from "../../constants/MenuItems";
+import light from "../../assets/icons/ic_light.png"
+import dark from "../../assets/icons/ic_dark.png"
 
 const Sidebar = () => {
 
@@ -23,8 +25,12 @@ const Sidebar = () => {
                                 key={item.name}
                                 end={item.name === "Dashboard"}
                                 className={({ isActive }) =>
-                                    `menu-item ${isActive ? "active" : ""}`}>
-                                <span>{item.icon}</span>
+                                    `menu-item ${isActive ? "active" : ""}`
+                                }>
+                                <span className="dash-image">
+                                    <img src={item.icon} alt="" />
+                                </span>
+
                                 {item.name}
                             </NavLink>
                         ))}
@@ -32,7 +38,7 @@ const Sidebar = () => {
 
                     <div className="sidebars-button">
                         <Button
-                            icon="👋"
+                            icon = {light}
                             text="Light"
                             width="110px"
                             height="50px"
@@ -44,7 +50,7 @@ const Sidebar = () => {
 
                         <Button
                             text="Dark"
-                            icon="💖"
+                            icon={dark}
                             width="110px"
                             height="50px"
                             backgroundColor="#A2A1A80D"

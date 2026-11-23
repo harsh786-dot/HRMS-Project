@@ -20,14 +20,14 @@ import Info from "../screens/personal_info/Info";
 import Leave from "../screens/leave/Leave";
 import ApplyLeave from "../screens/leave/applyLeave/ApplyLeave";
 import NewPassword from "../screens/newPassword/NewPassword"
-
-// import ProtectedRoute from "../component/protectedRoute/ProtectedRoute";
-// import PublicRoute from "../component/publicRoute/PublicRoute";
+import LeaveReason from "../screens/leave/leaveReason/LeaveReason";
+import ProtectedRoute from "../component/protectedRoute/ProtectedRoute";
+import PublicRoute from "../component/publicRoute/PublicRoute";
 
 const router = createBrowserRouter([
-  // {
-  //   element: <PublicRoute />,
-  //   children: [
+  {
+    element: <PublicRoute />,
+    children: [
       {
     path: "/",
     element: <Login />,
@@ -46,11 +46,11 @@ const router = createBrowserRouter([
     path: "/newPassword",
     element: <NewPassword /> ,
   },
-// ],
-// },
-  // {
-  //   element: <ProtectedRoute />,
-  //   children: [
+],
+},
+  {
+    element: <ProtectedRoute />,
+    children: [
       {
     path: "/dashboard",
     element: <Layout />,
@@ -119,15 +119,14 @@ const router = createBrowserRouter([
       path: "applyLeave",
       element: <ApplyLeave />
     },
+    {
+      path: "leaveReason",
+      element: <LeaveReason />
+    },
   ],
 },
-
-    // ],
-  // },
-  // {
-  //   path: "*",
-  //   element: <Navigate to ="/dashboard" replace />
-  // }
-]);
+    ],
+  },
+    ]);
 
 export default router;

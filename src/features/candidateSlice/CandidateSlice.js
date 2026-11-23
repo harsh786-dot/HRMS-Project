@@ -4,15 +4,14 @@ import axios from 'axios';
 export const fetchCandidate = createAsyncThunk('candidate/fetchCandidate',
     async (_, { rejectWithValue }) => {
         try {
-            const response = await axios.get('/api/candidate/');
-            console.log(response.data);
+            const response = await axios.get('/api/candidates/');
+            console.log("API Response:", response.data);
             return response.data.results; 
         } catch (error) {
-
             return rejectWithValue(error.message);
         } 
     } 
-);  
+);   
 
 const CandidateSlice = createSlice({
     name: 'candidate',

@@ -65,19 +65,19 @@ const Candidates = () => {
 
                 </div>
 
-                {data.map((empolyee) => (
+                {currentData.map((empolyee) => (
                     <div className='candidates-row candidates-header' key={empolyee.id}>
 
                         <div><input type="checkbox"/></div>
                         <div className='candidates-name'>
                             <img src={empolyee.profile_image} alt={empolyee.name} />
-                            <span>{empolyee.name}</span>
+                            <span>{empolyee.candidate_name}</span>
                         </div>
 
                         <div>{empolyee.applied_for}</div>
                         <div>{empolyee.applied_date}</div>
                         <div>{empolyee.email} </div>
-                        <div>{empolyee.mobile}</div>
+                        <div>{empolyee.mobile_number}</div>
                         <div>
                             <span
                                 className={`status ${empolyee.status === "Selected"
@@ -105,7 +105,7 @@ const Candidates = () => {
                 totalPages={totalPages}
             />
 
-        </div>
+        </div> 
     )
 }
 

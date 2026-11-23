@@ -9,7 +9,6 @@ export const sendOtp = createAsyncThunk(
         "/api/accounts/forgot-password/",
         { email }
       );
-
       return response.data;
     } catch (error) {
       return rejectWithValue(

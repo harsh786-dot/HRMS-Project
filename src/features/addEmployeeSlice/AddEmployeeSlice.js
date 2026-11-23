@@ -1,4 +1,3 @@
-
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
@@ -59,5 +58,4 @@ const addEmployeeSlice = createSlice({
 });
 
 export const { resetEmployeeState } = addEmployeeSlice.actions;
-
 export default addEmployeeSlice.reducer;

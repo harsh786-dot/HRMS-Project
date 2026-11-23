@@ -15,7 +15,7 @@
 /* Left-Side */
 .login-left{
     width: 55%;
-    background-color: #7152F30D;
+    background-color: var(--color-background);
     border-radius: 30px;
 }
 .login-image{
@@ -55,12 +55,12 @@
     font-size: var(--font-heading);
     line-height: var(--line-tight);
     padding-bottom: 5px;
-    
+
 }
 
 .right-welcome p {
     font-weight: var(--weight-regular);
-   color:  #A2A1A8;
+   color: var(--color-para-text);
     font-size: var(--font-xs);
     line-height: var(--line-tight);
     margin-bottom: 28px;
@@ -74,11 +74,11 @@
 .login-right button{
     width: 60%;
     height: 55px;
-    border: 2px solid #7152F3;
+    border: 2px solid var(--color-primary);
     border-radius: 10px;
-    background-color: #7152F3;
-    color: #ffff;
-    font-size: 16px;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    font-size: var(--font-xs);
     font-weight: 55px;
     line-height: 24pxf;
 }
@@ -113,8 +113,8 @@
     text-decoration: none;
     font-size: var(--font-xs);
     line-height: var(--line-tight);
-    font-weight: 300;
-    color: #7152F3;
+    font-weight: var(--weight-normal);
+    color: var(--color-primary);
     position: static;
 }
 
@@ -145,16 +145,16 @@
   font-size: var(--font-xs);
   pointer-events: none;
   transition: 0.2s ease;
-  color: #7152F3;
+  color: var(--color-primary);
 }
 
 .login-right input:not([type="checkbox"])  {
     width: 60%;
     height: 60px;
     border-radius: 10px;
-    border: 2px solid #7152F3;
+    border: 2px solid var(--color-primary);
     margin-bottom: 20px;
-    color: #7152F3;
+    color: var(--color-primary);
     font-size: var(--font-sm);
     padding: 25px 12px 5px;
     outline: none;
@@ -162,4 +162,3 @@
     position: relative;
     top: 13px;
 }
-

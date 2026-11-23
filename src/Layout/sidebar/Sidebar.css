@@ -86,3 +86,9 @@
     line-height: var(--lineHeight-normal);
     font-size: var(--font-md);            
 }
+.dash-image img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    
+}

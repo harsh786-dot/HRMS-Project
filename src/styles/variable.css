@@ -9,9 +9,10 @@
     --font-lg: 24px;
     --font-xl: 26px;
     --font-heading: 32px;
-    --font-lg-heading: 39px;
+    --font-lg-heading: 39px; 
 
     /* Font Weights */
+    --weight-normal: 300;
     --weight-regular: 400;
     --weight-medium: 500;
     --weight-semibold: 600;

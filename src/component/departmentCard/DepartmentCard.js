@@ -9,23 +9,23 @@ const DepartmentCard = ({ department }) => {
         <div className="department-card">
             <div className="department-card-header">
                 <div>
-                    <h3>{department.name}</h3>
-                    <p>{department.members} Members</p>
+                    <h3>{department.department}</h3>
+                    <p>{department.members_count } Members</p>
                 </div>
                 <button
                     className="view-all-btn"
                     onClick={() =>
                         navigate(
-                            `/dashboard/department/${encodeURIComponent(department.name)}`
+                            `/dashboard/department/${encodeURIComponent(department.department)}`
                         )}>View All
                 </button>
             </div>
 
             <div className="department-employees">
-                {department.employees.map((employee, index) => (
-                    <div className="department-employee" key={index}>
+                 {(department.employees || []).map((employee) => (
+                    <div className="department-employee">
                         <div className="employee-info">
-                            <img src={employee.image} alt={employee.name}/>
+                            <img src={employee.profile_image} alt={employee.name}/>
 
                             <div>
                                 <h4>{employee.name}</h4>
@@ -33,7 +33,7 @@ const DepartmentCard = ({ department }) => {
                             </div>
 
                         </div>
-                        <ChevronRight size={16} />
+                        <ChevronRight size={16} /> 
                     </div>
                 ))}
             </div>

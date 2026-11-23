@@ -6,10 +6,14 @@ import Filter from "./Filter";
 import Button from "../../component/button/Button";
 import SearchBox from "../../component/searchBox/SearchBox";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchEmployees } from "../../features/employeeSlice/EmployeesSlice";
+import { fetchEmployees, deleteEmployee } from "../../features/employeeSlice/EmployeesSlice";
+import { STRINGS } from "../../constants/strings";
+import add_new from "../../assets/icons/ic_add_new.png";
+import filter from "../../assets/icons/ic_filter.png"
 
 const Employees = () => {
 
+  const employeeState = useSelector((state) => state.employees);
   const dispatch = useDispatch();
   const { data, loading, error } = useSelector((state) => state.employees);
   const [showFilter, setShowFilter] = useState(false);
@@ -21,69 +25,85 @@ const Employees = () => {
 
   useEffect(() => {
     dispatch(fetchEmployees());
-    setCurrentPage(1);
-  }, [dispatch,searchFilter,selectDepartment])
+  }, [dispatch]);
 
-  if (loading) return <p>Loading Employees...</p>
-  if (error) return <p>Error: {error}</p>
+  loading && <p>Loading Employees...</p> 
+    error && (
+      <p style={{ color: "red" }}>
+        {typeof error === "string"
+          ? error
+          : JSON.stringify(error)}
+      </p>
+    )
 
-const filteredEmployees = (data || []).filter((employee) => {
+  const handleDelete = async (employeeID) => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this employee?"
+    );
+    if (!confirmDelete) return;
+
+    try {
+      await dispatch(deleteEmployee(employeeID)).unwrap();
+      alert("Employee deleted successfully!");
+    } catch (error) {
+      console.log("Delete Error:", error);
+      alert("Unable to delete employee.");
+    }
+  };
+
+  const filteredEmployees = (data || []).filter((employee) => {
     const search = searchFilter.trim().toLowerCase();
 
     const employeeName = (
-        employee.name ||
-        `${employee.first_name || ""} ${employee.last_name || ""}`
+      employee.name ||
+      `${employee.first_name || ""} ${employee.last_name || ""}`
     ).toLowerCase();
 
     const employeeId = String(
-        employee.employee_id || employee.employeeId || ""
+      employee.employee_id || employee.employeeId || ""
     ).toLowerCase();
 
-    const searchMatch =
-        employeeName.includes(search) ||
-        employeeId.includes(search);
-
     const employeeDepartment = (
-        employee.department || ""
-    ).trim().toLowerCase();
+      employee.department).toLowerCase();
+
+    const searchMatch =
+      employeeName.includes(search) ||
+      employeeId.includes(search);
 
     const departmentMatch =
-        selectDepartment.length === 0 ||
-        selectDepartment.some(
-            (department) =>
-                department.trim().toLowerCase() ===
-                employeeDepartment
-        );
+      selectDepartment.length === 0 ||
+      selectDepartment.some(
+        (department) =>
+          department.trim().toLowerCase() ===
+          employeeDepartment
+      );
 
     const employeeType = (
-        employee.employee_type || employee.type || ""
+      employee.employee_type || employee.type || ""
     ).trim().toLowerCase();
 
     const typeMatch =
-        selectType === "" ||
-        employeeType === selectType.trim().toLowerCase();
-
+      selectType === "" ||
+      employeeType === selectType.trim().toLowerCase();
     return searchMatch && departmentMatch && typeMatch;
-});
+  });
 
-const employeesPerPage = 10;
-
-const totalPages = Math.ceil(
+  const employeesPerPage = 10;
+  const totalPages = Math.ceil(
     filteredEmployees.length / employeesPerPage
-);
+  );
 
-const startIndex = (currentPage - 1) * employeesPerPage;
-
-const paginatedEmployees = filteredEmployees.slice(
+  const startIndex = (currentPage - 1) * employeesPerPage;
+  const paginatedEmployees = filteredEmployees.slice(
     startIndex,
     startIndex + employeesPerPage
-);
+  );
 
   return (
     <div className="employees-page">
       <div className="employees-header">
         <div className="employee-actions">
-          
+
           <div className="search-employee">
             <SearchBox
               value={searchFilter}
@@ -92,24 +112,22 @@ const paginatedEmployees = filteredEmployees.slice(
                 setCurrentPage(1);
               }}
             />
-
           </div>
 
-           <div className="addNew-filter-btn">
-
-          <Button
-            icon=""
-            text="Add New Employee"
-            width="220px"
-            height="50px"
-            backgroundColor="#7152F3"
-            border="1px solid #7152F3"
-            color="#ffff"
-            borderRadius="10px"
-            onClick={() => navigate("/dashboard/addNewEmployee")}></Button>
+          <div className="addNew-filter-btn">
+            <Button
+              icon={add_new}
+              text="Add New Employee"
+              width="220px"
+              height="50px"
+              backgroundColor="#7152F3"
+              border="1px solid #7152F3"
+              color="#ffff"
+              borderRadius="10px"
+              onClick={() => navigate("/dashboard/addNewEmployee")}></Button>
 
             <Button
-              icon=""
+              icon={filter}
               text="Filter"
               width="150px"
               height="50px"
@@ -117,23 +135,21 @@ const paginatedEmployees = filteredEmployees.slice(
               color="black"
               borderRadius="10px"
               onClick={() => setShowFilter(true)}></Button>
-
           </div>
-
         </div>
       </div>
 
       <div className="employee-table">
         <div className="employee-row table-heading">
-          <span>Employee Name</span>
-          <span>Employee ID</span>
-          <span>Department</span>
-          <span>Designation</span>
-          <span>Type</span>
-          <span>Status</span>
-          <span>Action</span>
- 
-        </div> 
+          <span>{STRINGS.EMPLOYEE_NAME}</span>
+          <span>{STRINGS.EMP_ID}</span>
+          <span>{STRINGS.DEPARTMENT}</span>
+          <span>{STRINGS.DESIGNATION}</span>
+          <span>{STRINGS.TYPE}</span>
+          <span>{STRINGS.STATUS}</span>
+          <span>{STRINGS.ACTION}</span>
+
+        </div>
 
         {paginatedEmployees.map((employee) => (
           <div className="employee-row"
@@ -153,11 +169,15 @@ const paginatedEmployees = filteredEmployees.slice(
               </span>
             </span>
             <div className="actions">
-              <Eye size={20}/>
+              <Eye size={20} />
               <Link to="/dashboard/personal_info" className="eye-link">
                 <Edit size={20} />
               </Link>
-              <Trash2 size={20}  />
+              <Trash2
+                size={20}
+                onClick={() => handleDelete(employee.id)}
+                style={{ cursor: "pointer" }}
+              />
 
             </div>
           </div>
@@ -167,7 +187,7 @@ const paginatedEmployees = filteredEmployees.slice(
       <div className="pagination-container">
 
         <div className="showing">
-          <span>Showing</span>
+          <span>{STRINGS.SHOWING}</span>
           <select>
             <option>10</option>
             <option>20</option>

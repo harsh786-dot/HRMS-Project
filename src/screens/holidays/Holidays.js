@@ -2,21 +2,18 @@ import React, { useState, useEffect } from "react";
 import "./Holidays.css";
 import Button from "../../component/button/Button";
 import Addholiday from "./Addholiday";
-// import axios from "axios";
 import SearchBox from "../../component/searchBox/SearchBox";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchHoliday } from "../../features/holidaySlice/HolidaySlice";
+import { STRINGS } from "../../constants/strings";
 
 const Holidays = () => {
 
     const dispatch = useDispatch();
-    const { holidays, loading, error } = useSelector(
-        (state) => state.holidays
-    );
+    const { holidays, loading, error } = useSelector((state) => state.holidays);
     console.log("Holiday data:", holidays);
     const [showAddHolidays, setShowAddHolidays] = useState(false)
     const [search, setSearch] = useState("");
-    // const [data, setData] = useState([]);
 
     useEffect(() => {
         dispatch(fetchHoliday());
@@ -34,11 +31,8 @@ const Holidays = () => {
 
     return (
         <div className="holidays-container">
-
             <div className="holiday-top">
-
                 <div className="holiday-search">
-
                     <SearchBox
                         value={search}
                         onChange={(e) => setSearch(e.target.value)} />
@@ -55,15 +49,13 @@ const Holidays = () => {
                     borderRadius="10px"
                     onClick={() => setShowAddHolidays(true)}
                 />
-
             </div>
 
             <div className="holiday-table">
-
                 <div className="holiday-row holiday-heading">
-                    <div>Date</div>
-                    <div>Day</div>
-                    <div>Holiday Name</div>
+                    <div>{STRINGS.DATE}</div>
+                    <div>{STRINGS.DAYS}</div>
+                    <div>{STRINGS.HOLIDAY_NAME}</div>
                 </div>
 
                 {filteredHolidays.map((holiday, index) => (
@@ -78,24 +70,19 @@ const Holidays = () => {
                 ))}
 
                 <div className="holiday-legend">
-
                     <div>
                         <span className="dot upcoming-dot"></span>
-                        Upcoming
+                        {STRINGS.UPCOMING}
                     </div>
 
                     <div>
                         <span className="dot past-dot"></span>
-                        Past Holidays
+                        {STRINGS.PAST_HOLIDAY}
                     </div>
-
                 </div>
-
             </div>
-
             {showAddHolidays && <Addholiday
                 onClose={() => setShowAddHolidays(false)} />}
-
         </div>
     );
 };

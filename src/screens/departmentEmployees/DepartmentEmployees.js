@@ -7,6 +7,7 @@ import "./DepartmentEmployees.css";
 import SearchBox from "../../component/searchBox/SearchBox";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchEmployees } from "../../features/employeeSlice/EmployeesSlice";
+import { STRINGS } from "../../constants/strings";
 
 const DepartmentEmployees = () => {
 
@@ -19,21 +20,23 @@ const DepartmentEmployees = () => {
     const [selectDepartment, setSelectDepartment] = useState([]);
     const [selectType, setSelectType] = useState("");
 
-    useEffect(() => {
+    useEffect(() => { 
         dispatch(fetchEmployees());
     }, [dispatch]);
 
-    if (loading) return <p>Loading Employees...</p>
-    if (error) return <p>Error: {error}</p>
+    if (loading) return <p>{STRINGS.LOAD_EMP}</p>
+    if (error) return <p>{STRINGS.ERROR}: {error}</p>
 
-    const normalizeDepartment = (value = "") =>
-        String(value).toLowerCase().trim().replace(/[\s_-]+/g, "");
+    const normalizeDepartment = (value) => {
+        if (typeof value === "object" && value !== null) {
+            value = value.name || value.department_name || "";
+        }
 
-    console.log("Selected Department:", departmentName);
-    console.log(
-    "API Departments:",
-    [...new Set(data.map((employee) => employee.department))]
-);
+        return String(value || "")
+            .toLowerCase()
+            .trim()
+            .replace(/[\s_-]+/g, "");
+    };
 
     const employees = (Array.isArray(data) ? data : []).filter(
         (employee) =>
@@ -41,32 +44,24 @@ const DepartmentEmployees = () => {
             normalizeDepartment(departmentName)
     );
 
-
     const filteredEmployees = employees.filter((employee) => {
         const name =
             employee.name ||
             employee.full_name ||
             `${employee.first_name || ""} ${employee.last_name || ""}`.trim();
-
         return name.toLowerCase().includes(search.toLowerCase());
     });
 
     return (
         <div className="department-employees-container">
-
             <div className="department-list-top">
-
                 <div className="department-list-search">
-
                     <SearchBox
                         value={search}
                         onChange={(e) => setSearch(e.target.value)} />
-
                 </div>
 
-
                 <div className="department-actions">
-
                     <Button
                         icon=""
                         text="Add New Employee"
@@ -80,8 +75,6 @@ const DepartmentEmployees = () => {
                             navigate("/dashboard/addNewEmployee")
                         }
                     />
-
-
                     <Button
                         icon=""
                         text="Filter"
@@ -95,142 +88,83 @@ const DepartmentEmployees = () => {
                             setShowFilter(true)
                         }
                     />
-
                 </div>
-
             </div>
-
-
-            {/* Table */}
-
             <div className="department-table">
-
                 <div className="department-table-row department-table-header">
-
-                    <div>Employee ID</div>
-
-                    <div>Employee Name</div>
-
-                    <div>Designation</div>
-
-                    <div>Type</div>
-
-                    <div>Status</div>
-
-                    <div>Action</div>
-
+                    <div>{STRINGS.EMP_ID}</div>
+                    <div>{STRINGS.EMPLOYEE_NAME}</div>
+                    <div>{STRINGS.DESIGNATION}</div>
+                    <div>{STRINGS.TYPE}</div>
+                    <div>{STRINGS.STATUS}</div>
+                    <div>{STRINGS.ACTION}</div>
                 </div>
-
 
                 {filteredEmployees.map((employee) => (
-
                     <div
                         className="department-table-row"
                         key={employee.id}
                     >
-
                         <div>
                             {employee.employee_id}
                         </div>
-
-
                         <div className="employee-name-cell">
-
                             <img
                                 src={employee.profile_image}
                                 alt={employee.name}
                             />
-
                             <span>
-                                {employee.name}
+                                {employee.name ||
+                                    employee.full_name ||
+                                    `${employee.first_name || ""} ${employee.last_name || ""}`}
                             </span>
-
                         </div>
-
-
                         <div>
                             {employee.designation}
                         </div>
-
-
                         <div>
                             {employee.employee_type}
                         </div>
-
-
                         <div>
-
                             <span className="employee-status">
                                 {employee.status}
                             </span>
-
                         </div>
-
-
-                        <div className="employee-actions">
-
-                            <Eye size={16} />
-
-                            <Pencil size={16} />
-
-                            <Trash2 size={16} />
-
+                        <div className="employees-actions">
+                            <Eye size={20} />
+                            <Pencil size={20} />
+                            <Trash2 size={20} />
                         </div>
-
                     </div>
-
                 ))}
-
-
                 <div className="department-table-footer">
-
                     <div className="showing">
-
                         <span>
-                            Showing
+                            {STRINGS.SHOWING}
                         </span>
-
                         <select>
                             <option>10</option>
                             <option>20</option>
                             <option>30</option>
                         </select>
-
                     </div>
-
-
                     <div className="record-text">
-
                         Showing 1 to {filteredEmployees.length}
                         {" "}out of {employees.length} records
 
                     </div>
-
-
                     <div className="pagination">
-
                         <button>‹</button>
-
                         <button className="active-page">
                             1
                         </button>
-
                         <button>2</button>
-
                         <button>3</button>
-
                         <button>4</button>
-
                         <button>›</button>
-
                     </div>
-
                 </div>
-
             </div>
-
-
-            {/* Filter Popup */}
 
             {showFilter && (
                 <Filter
@@ -241,7 +175,6 @@ const DepartmentEmployees = () => {
                     onClose={() => setShowFilter(false)}
                 />
             )}
-
         </div>
     );
 };

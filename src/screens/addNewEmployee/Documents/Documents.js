@@ -77,17 +77,17 @@ const Documents = ({ form, handleChange }) => {
                     {form[document.key].name}
                   </p>
 
-                  <small>File selected</small>
+                  <small>{STRINGS.FILE_SELECTED}</small>
                 </>
               ) : (
                 <>
                   <p>
-                    Drag &amp; Drop or{" "}
-                    <span>choose file</span> to upload
+                    {STRINGS.DRAG} &amp; {STRINGS.DROP_OR}{" "}
+                    <span>{STRINGS.CHOOSE_FILE}</span> {STRINGS.TO_UPLOAD}
                   </p>
 
                   <small>
-                    Supported formats: JPEG, PDF
+                    {STRINGS.SUPPORTED_FORMAT}
                   </small>
                 </>
               )}
